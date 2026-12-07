@@ -32,6 +32,15 @@ Works on laptops, tablets, iPhone and Android. On a phone, open the site and cho
 
 ## Run it on your computer
 
+### Easiest on a Mac: one command
+
+Open **Terminal**, type `bash ` (with a space), drag the `start-mac.sh` file from this folder into the window,
+and press Return. The first run installs anything missing (Node.js and PostgreSQL through Homebrew, if you have it),
+creates the database and demo data, then opens the app at http://localhost:5173. Later runs just start it.
+Press Control+C to stop. If you don't have Homebrew, the script tells you what to download.
+
+The steps below do the same thing by hand (Windows, Linux, or Macs without Homebrew).
+
 ### 1. Install the tools (once)
 - **Node.js 20 or newer:** https://nodejs.org (choose the LTS version)
 - **PostgreSQL 14 or newer:** https://www.postgresql.org/download/ (remember the password you choose for the `postgres` user)
@@ -123,9 +132,13 @@ The app deploys as **one web service** (Express serves the API and the built Rea
 3. Click **New → Blueprint**, choose your repository, and click **Apply**. Render reads `render.yaml`,
    creates the database and the website, and generates `JWT_SECRET` for you.
 4. When asked, enter `ADMIN_EMAIL` and `ADMIN_PASSWORD` (your administrator login; use a strong password).
-5. Wait for the deploy to finish, then open the `onrender.com` address Render shows. Share that link
+5. Wait for the deploy to finish (the first one takes about 5 to 10 minutes), then open the `onrender.com` address Render shows. Share that link
    with students; they click **Create a student account** to get started. Log in with your admin
    account to promote IT staff to Technician under **Manage Users**.
+
+**Free plan limits:** the free website goes to sleep after 15 minutes without visitors, so the first visit
+afterwards takes about a minute to load. Render's free database expires after 30 days; upgrade it to a paid
+plan (from about $6/month) in the Render dashboard before then to keep your data.
 
 ### Manual setup (if you prefer)
 
