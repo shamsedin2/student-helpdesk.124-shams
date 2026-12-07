@@ -1,0 +1,18 @@
+{
+  "name": "campus-it-helpdesk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Campus IT Help Desk: a full-stack ticketing app (React + Node.js/Express + PostgreSQL)",
+  "scripts": {
+    "install-all": "npm install --prefix server && npm install --include=dev --prefix client",
+    "db:setup": "npm run db:setup --prefix server",
+    "db:seed": "npm run db:seed --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "npm run db:setup && node server/src/seed.js --only-if-enabled && npm start --prefix server",
+    "test": "npm test --prefix server"
+  },
+  "engines": { "node": ">=20" },
+  "license": "MIT"
+}
