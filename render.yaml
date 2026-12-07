@@ -1,7 +1,8 @@
 # One-click deployment on Render (https://render.com).
 # In Render: New → Blueprint → pick this GitHub repository → Apply.
 # Render creates the database and the website together and fills in DATABASE_URL and JWT_SECRET for you.
-# It will ask you for ADMIN_EMAIL and ADMIN_PASSWORD (your administrator login) before the first start.
+# It asks for ADMIN_EMAIL. After the first deploy, sign up on the site with that email and you become the administrator.
+# (Or add ADMIN_PASSWORD in the Render dashboard to create the admin account directly.)
 
 databases:
   - name: helpdesk-db
@@ -31,6 +32,4 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: ADMIN_EMAIL
-        sync: false
-      - key: ADMIN_PASSWORD
         sync: false

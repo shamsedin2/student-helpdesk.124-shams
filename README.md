@@ -131,10 +131,15 @@ The app deploys as **one web service** (Express serves the API and the built Rea
 2. Sign in at https://render.com with GitHub.
 3. Click **New → Blueprint**, choose your repository, and click **Apply**. Render reads `render.yaml`,
    creates the database and the website, and generates `JWT_SECRET` for you.
-4. When asked, enter `ADMIN_EMAIL` and `ADMIN_PASSWORD` (your administrator login; use a strong password).
+4. When asked, enter `ADMIN_EMAIL` (the email you'll use as administrator).
 5. Wait for the deploy to finish (the first one takes about 5 to 10 minutes), then open the `onrender.com` address Render shows. Share that link
-   with students; they click **Create a student account** to get started. Log in with your admin
-   account to promote IT staff to Technician under **Manage Users**.
+   with students. First, click **Create a student account** yourself and sign up with your `ADMIN_EMAIL`:
+   that first sign-up becomes the administrator, and you choose your password right there.
+   Then promote IT staff to Technician under **Manage Users**. Students sign up the same way.
+
+**Using Vercel for the website (optional):** `client/vercel.json` forwards `/api` calls from a Vercel-hosted
+copy of the website to the Render server, so a Vercel link signs in too. If your Render address isn't
+`campus-it-helpdesk.onrender.com`, change it in that file.
 
 **Free plan limits:** the free website goes to sleep after 15 minutes without visitors, so the first visit
 afterwards takes about a minute to load. Render's free database expires after 30 days; upgrade it to a paid

@@ -33,12 +33,20 @@ router.post('/register', authLimiter, async (req, res) => {
   if (existing.rowCount) throw new HttpError(409, 'An account with this email already exists.');
 
   const hash = await bcrypt.hash(password, 12);
-  // New accounts are always students. Only an admin can promote someone to technician/admin.
+  // New accounts are students. Only an admin can promote someone to technician/admin.
+  // Exception: when the site was deployed with ADMIN_EMAIL but no ADMIN_PASSWORD, there is no admin yet,
+  // and the owner becomes the admin by signing up with that email (choosing their password on the site).
+  let role = 'student';
+  const ownerEmail = (process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+  if (ownerEmail && email === ownerEmail) {
+    const { rowCount: hasAdmin } = await db.query(`SELECT 1 FROM users WHERE role = 'admin' LIMIT 1`);
+    if (!hasAdmin) role = 'admin';
+  }
   const { rows } = await db.query(
     `INSERT INTO users (name, email, password_hash, role, phone)
-     VALUES ($1, $2, $3, 'student', $4)
+     VALUES ($1, $2, $3, $5, $4)
      RETURNING user_id, name, email, role, phone, created_at`,
-    [name, email, hash, phone]
+    [name, email, hash, phone, role]
   );
   res.status(201).json({ token: signToken(rows[0]), user: publicUser(rows[0]) });
 });
