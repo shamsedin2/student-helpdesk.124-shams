@@ -22,17 +22,22 @@ async function migrate() {
   const { rowCount: hasAdmin } = await db.query(`SELECT 1 FROM users WHERE role = 'admin' LIMIT 1`);
   if (!hasAdmin) {
     const email = (process.env.ADMIN_EMAIL || 'admin@helpdesk.local').toLowerCase();
-    const password = process.env.ADMIN_PASSWORD || 'Admin123!';
     if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD) {
-      throw new Error('Set ADMIN_EMAIL and ADMIN_PASSWORD environment variables before the first production start.');
+      if (!process.env.ADMIN_EMAIL) {
+        throw new Error('Set ADMIN_EMAIL (and optionally ADMIN_PASSWORD) before the first production start.');
+      }
+      // No password given: the owner becomes admin by signing up on the site with ADMIN_EMAIL.
+      console.log(`✔ No admin yet: sign up on the site with ${email} to become the administrator`);
+    } else {
+      const password = process.env.ADMIN_PASSWORD || 'Admin123!';
+      await db.query(
+        `INSERT INTO users (name, email, password_hash, role)
+         VALUES ('IT Administrator', $1, $2, 'admin')
+         ON CONFLICT (email) DO UPDATE SET role = 'admin'`,
+        [email, await bcrypt.hash(password, 12)]
+      );
+      console.log(`✔ Admin account created: ${email}`);
     }
-    await db.query(
-      `INSERT INTO users (name, email, password_hash, role)
-       VALUES ('IT Administrator', $1, $2, 'admin')
-       ON CONFLICT (email) DO UPDATE SET role = 'admin'`,
-      [email, await bcrypt.hash(password, 12)]
-    );
-    console.log(`✔ Admin account created: ${email}`);
   }
 
   const { rows } = await db.query('SELECT COUNT(*)::int AS n FROM kb_articles');

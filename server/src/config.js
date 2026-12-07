@@ -10,7 +10,7 @@ if (isProduction && (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 
 
 module.exports = {
   isProduction,
-  port: Number(process.env.PORT) || 5000,
+  port: Number(process.env.PORT) || 5055,
   databaseUrl: process.env.DATABASE_URL || 'postgresql://helpdesk:helpdesk@localhost:5432/helpdesk',
   databaseSsl: process.env.DATABASE_SSL === 'true',
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me-in-production-please',
